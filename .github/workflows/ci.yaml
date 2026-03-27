@@ -18,6 +18,18 @@ jobs:
 
       - run: vp install
 
+      - name: Print vite-plus/test/globals path and contents
+        run: |
+          node --conditions=types --input-type=module -e "
+            import { fileURLToPath } from 'node:url';
+            import { readFileSync } from 'node:fs';
+            const resolved = import.meta.resolve('vite-plus/test/globals');
+            const filePath = fileURLToPath(resolved);
+            console.log('Path:', filePath);
+            console.log('Contents:');
+            console.log(readFileSync(filePath, 'utf-8'));
+          "
+
       - run: vp test
 
       - run: vp check
